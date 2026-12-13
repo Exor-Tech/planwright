@@ -61,7 +61,7 @@ Stack notes cover JavaScript and TypeScript (Node, Bun, Deno), Python, Go, Rust,
 
 ## Examples
 
-See `examples/` for two fictional outputs.
+See `examples/` for a sample `planwright.profile.md` and six fictional project outputs covering quick mode (Go CLI), scoped feature planning on an existing repo (TypeScript modular monolith), full-stack web SaaS with Figma design tokens and agent wrappers, offline-first Flutter mobile with client handover, local-first Electron desktop, and a multi-tenant Python REST API.
 
 ## Contributing and license
 

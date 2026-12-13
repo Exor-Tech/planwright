@@ -26,7 +26,7 @@ Use the registry page or CLI: `npm view <pkg> version`, `pip index versions <pkg
 - Language and runtime line (current LTS or stable, verified).
 - Package manager and repo layout (single package or workspace/monorepo).
 - Formatter, linter, hooks, commit convention.
-- Test runner(s) and the levels from `testing-standard.md`.
+- Test runner(s) and the levels from `references/testing-standard.md`.
 - Type checking (for the JS family: TypeScript or JavaScript with JSDoc).
 - Dependency policy: latest with compatible ranges, exact pins, or ask each time. Lockfile committed; CI installs with the frozen/immutable flag.
 - Security scanning (dependency audit, vulnerability scanner) and license scanning.

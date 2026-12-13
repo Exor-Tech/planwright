@@ -1,6 +1,6 @@
 # Testing standard
 
-Goal: real confidence at low token cost. Test code is expensive for an agent to write and re-read, so spend it where the risk is. Tool names per language are in `stacks.md`.
+Goal: real confidence at low token cost. Test code is expensive for an agent to write and re-read, so spend it where the risk is. Tool names per language are in `references/stacks.md`.
 
 ## Levels (offer each, record what is chosen)
 - **Unit:** pure logic, calculations, helpers.

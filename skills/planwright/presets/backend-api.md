@@ -5,7 +5,7 @@
 2. Style: REST with OpenAPI, GraphQL, gRPC, tRPC, webhooks, event-driven?
 3. Expected load, latency targets, data volume; multi-tenant?
 4. Sync versus async work: queues, scheduled jobs, long-running tasks?
-5. Framework and language: ask (see `stacks.md`). Modular monolith by default; services only with a reason.
+5. Framework and language: ask (see `references/stacks.md`). Modular monolith by default; services only with a reason.
 6. Auth and authorization model; rate limiting; API keys for third parties?
 7. Database choice (propose from the data shape, user approves), migrations, backups.
 8. Deploy target, environments, observability, secrets handling.

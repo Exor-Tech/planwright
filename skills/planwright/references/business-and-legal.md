@@ -1,6 +1,6 @@
 # Business, scope, risks, data and legal
 
-Ask each item below in rounds (AskUserQuestion, max 4 per call). Record answers in PLAN.md. If an item clearly does not apply (for example migration on a greenfield project), say you are skipping it and why.
+Ask each item below in rounds (structured question tool if available, max 4 per call). Record answers in PLAN.md. If an item clearly does not apply (for example migration on a greenfield project), say you are skipping it and why.
 
 ## A. Business and delivery
 1. **Whose work is it:** client project, own product, open source, internal tool for an own business.

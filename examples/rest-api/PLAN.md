@@ -10,6 +10,7 @@
 5. Do a short retro, then output a ready-to-paste prompt for the next job.
 6. Do not create files outside this plan (ADRs in `docs/adr/` are allowed). Do not change decisions silently.
 7. Token rules for tests: affected tests only while iterating, concise reporters, fail fast, tests in bulk at phase end, shared fixtures, no large snapshots.
+8. Commit with the identity in AGENTS.md (Git section). Add no co-author trailers or agent attribution unless AGENTS.md says to.
 
 ## 1. Goal and scope
 - Goal: a multi-tenant task management API for small teams, consumed by a web client and a mobile client.
@@ -24,7 +25,7 @@
 Approver: the client's product owner. Acceptance per phase with a demo. Change requests logged and re-estimated. Code and repo owned by the client after final payment; handover includes runbook and deploy access created under the client's account. 30-day bug-fix warranty.
 
 ## 3. Schedule and budget
-Target launch in 8 weeks; 20 hours per week; phases estimated as ranges (2, 3, 2, 1 weeks) plus one buffer week. Running cost estimate: small managed Postgres, one container host, transactional email.
+Target launch in 8 weeks; 20 hours per week; phases estimated as ranges (2, 3, 2, 1 weeks, plus 1 buffer week) and agent effort (~3, 6, 5, 3 sessions; stronger model for auth/tenancy in Phase 1 and security review in Phase 3, standard model elsewhere). Running cost estimate: small managed Postgres, one container host, transactional email.
 
 ## 4. Risks and spikes
 | Risk or dependency | Likelihood | Impact | Mitigation | Lead time |
@@ -38,7 +39,10 @@ Target launch in 8 weeks; 20 hours per week; phases estimated as ranges (2, 3, 2
 | Language and runtime | Python (current stable line, verified), type hints with a type checker | Team skill; strong ecosystem | 0001 |
 | Framework | FastAPI | OpenAPI out of the box, async | 0002 |
 | Database | PostgreSQL | Relational, transactional, row-level security option | 0003 |
-| Branching | Pull requests with required checks | Client audit trail | |
+| Architecture style | Modular monolith (framework-free domain) | One team, single deploy, clear tenant boundaries | 0004 |
+| Default branch and branching workflow | `main`, pull requests with required checks | Client audit trail | |
+| Commit identity and agent attribution | Maintainer GitHub noreply address; attribution off | Client repo hygiene | |
+| Regional rules / jurisdictions | GDPR baseline (EU hosting, processor agreement with email provider, account deletion) | Team users in the EU | |
 | Release | Tagged releases with generated changelog | Client visibility | |
 | CI | GitHub Actions | Client uses GitHub | |
 
@@ -57,6 +61,13 @@ Modular monolith: `app/api` (routers), `app/domain` (services and rules), `app/d
 | Observability | Structured logs, health checks, basic metrics and tracing | Operability |
 | Security baseline | Input validation, secrets in environment store, dependency audit in CI, ASVS-based checklist | Client requirement |
 | Deploy | Container image, staging and production, rollback by image tag | Simple and safe |
+
+### Threat model (excerpt)
+| Asset | Threat (STRIDE) | Entry point | Mitigation | Test that proves it |
+|---|---|---|---|---|
+| Tenant tasks and comments | Information disclosure (cross-tenant read) | REST endpoints (`/projects`, `/tasks`) | All queries go through tenant-scoped repository derived from auth token | Cross-tenant access integration test in every route group |
+| Refresh tokens | Spoofing / replay | `/auth/refresh` | Refresh token rotation with reuse detection and revocation | Integration test replaying a rotated refresh token |
+| Public auth endpoints | Denial of service / brute force | `/auth/login` | Per-IP and per-account rate limit at proxy and app | Rate-limit integration test returning `429` |
 
 ## 8. Stack and versions
 Verified on `<date at plan time>`. Dependency policy: latest with compatible ranges; lockfile committed; CI installs frozen.

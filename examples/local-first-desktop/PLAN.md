@@ -10,6 +10,7 @@
 5. Do a short retro, then output a ready-to-paste prompt for the next job.
 6. Do not create files outside this plan (ADRs in `docs/adr/` are allowed). Do not change formulas or decisions silently.
 7. Token rules for tests: affected tests only while iterating, concise reporters, fail fast, tests in bulk at phase end (test-first only for core calculations), shared fixtures, no large snapshots.
+8. Commit with the identity in AGENTS.md (Git section). Add no co-author trailers or agent attribution unless AGENTS.md says to.
 
 ## 1. Goal and scope
 - Goal: replace a paper-and-spreadsheet inventory routine in a small shop with a fast, offline desktop app.
@@ -25,7 +26,7 @@ Own product, no client. Pilot with two friendly shops; feedback after each phase
 
 ## 3. Schedule and budget
 - Target: v1 pilot in 10 weeks, about 12 hours per week.
-- Estimates: Phase 0 one week, Phase 1 three weeks, Phase 2 three weeks, Phase 3 two weeks (+1 buffer).
+- Estimates: Phase 0 one week (2 agent sessions, stronger model for encrypted DB spike), Phase 1 three weeks (5 sessions, standard model), Phase 2 three weeks (4 sessions, standard model), Phase 3 two weeks (3 sessions, light/standard model) (+1 week buffer).
 - Running costs: code-signing certificate, domain for the download page.
 
 ## 4. Risks and spikes
@@ -43,7 +44,10 @@ Own product, no client. Pilot with two friendly shops; feedback after each phase
 | Database | SQLite, encrypted at rest | Single machine, offline, simple backup | 0003 |
 | UI stack | React with a component library | Team skill; library chosen in Phase 0 | |
 | Design approach | Low-fidelity screens approved before UI code | Cheap to change early | |
-| Branching | Pull requests even when solo | CI gate on main | |
+| Architecture style | Local-first desktop monorepo (framework-free core) | Offline single-machine app, pure calculation core | 0004 |
+| Default branch and branching workflow | `main`, pull requests even when solo | CI gate on main | |
+| Commit identity and agent attribution | Maintainer GitHub noreply address; attribution off | Clean commit history linked to account | |
+| Regional rules / jurisdictions | Local retail receipt rounding; no cross-border personal data | All data stays on the shop machine | |
 | Release | Conventional commits, changelog automation | Small team, frequent releases | |
 | CI | GitHub Actions, Windows runner | Installer must be built on Windows | |
 
@@ -61,6 +65,9 @@ Monorepo with workspaces: `apps/desktop` (main, preload, renderer), `packages/co
 | Privacy / compliance | Customer names optional; all data stays on the machine | Minimization |
 | Deploy / environments | Signed installer, auto-update channel, staged rollout | Safe updates |
 | Accessibility / i18n | Keyboard-first UI; two UI languages | Fast cashier flow |
+
+### Threat model
+Skipped: local-only single-PC tool with no network surface; stolen-disk risk is mitigated by SQLite encryption at rest and per-role local PIN lock.
 
 ## 8. Stack and versions
 Versions verified on `<date at plan time>`. Dependency policy: latest with compatible ranges; lockfile committed; CI installs with the frozen flag.

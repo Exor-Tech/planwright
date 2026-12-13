@@ -3,7 +3,7 @@
 Decide these with the user and write the result into PLAN.md (section "Agent environment") and `AGENTS.md`. Configuration formats differ per agent and change often: verify them against the vendor's current docs at plan time instead of writing them from memory.
 
 ## 1. Which agents
-Ask which agents work on the repo (profile default). Generate the matching instruction files per `agent-files.md`.
+Ask which agents work on the repo (profile default). Generate the matching instruction files per `references/agent-files.md`.
 
 ## 2. Permissions, hooks, tools
 - **Permissions:** an allowlist of safe commands (test, lint, build, format, read-only git) and denies for dangerous or secret-touching actions (deleting outside the repo, reading `.env` and key files, force push). Personal overrides stay in local, uncommitted settings.

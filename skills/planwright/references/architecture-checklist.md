@@ -1,6 +1,6 @@
 # Architecture checklist
 
-Walk through every item with the user in grouped rounds (AskUserQuestion, max 4 per call). For each item ask: needed / not needed / later. Propose a professional recommendation with a one-line reason, let the user decide, and record every item in PLAN.md (section "Architecture checklist": item, decision, reason, ADR link if big). "Not needed" must be recorded with a reason. Skip items that obviously do not apply to the project type, but say which you skipped.
+Walk through every item with the user in grouped rounds (structured question tool if available, max 4 per call). For each item ask: needed / not needed / later. Propose a professional recommendation with a one-line reason, let the user decide, and record every item in PLAN.md (section "Architecture checklist": item, decision, reason, ADR link if big). "Not needed" must be recorded with a reason. Skip items that obviously do not apply to the project type, but say which you skipped.
 
 Start with the simplest thing that works (modular monolith before services). Add a component only when a requirement needs it.
 

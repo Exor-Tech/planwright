@@ -1,10 +1,10 @@
 ---
 name: planwright
-description: Plan a software project end to end with an AI coding agent. Interviews the user step by step (platform, scope, stack, tests, architecture, risks), researches current versions, and produces PLAN.md plus agent instruction files (AGENTS.md, CLAUDE.md, GEMINI.md, Cursor and Copilot rules). Use when starting a new app, API, library, game or roadmap, auditing an existing repo into a plan, or updating a running plan. Has a quick mode for small projects.
+description: Plan a software project end to end with an AI coding agent. Interviews the user step by step (platform, scope, stack, tests, architecture, risks), researches current versions, and produces PLAN.md plus agent instruction files (AGENTS.md, CLAUDE.md, GEMINI.md, Cursor and Copilot rules). Use when starting a new app, API, library, game or roadmap, auditing an existing repo into a plan, planning a new feature in an existing repo, or updating a running plan. Has a quick mode for small projects.
 license: MIT
 compatibility: Works best with a structured question tool and web search; falls back to plain-text questions. Writes files into the repo, or delivers a zip in chat environments.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Planwright
@@ -17,7 +17,7 @@ Load reference files only when you reach the step that needs them.
 |---|---|
 | `references/profile-interview.md` | First-run profile interview and the profile file |
 | `references/quick-mode.md` | Short flow for small projects |
-| `references/existing-project.md` | Audit an existing repo into a plan, or update a running plan |
+| `references/existing-project.md` | Audit an existing repo into a plan, plan a scoped feature, or update a running plan |
 | `presets/<type>.md` | Question set, decisions, scaffold commands and example plan per project type |
 | `references/stacks.md` | Tooling per language family |
 | `references/architectures.md` | System styles, code patterns, example skeleton |
@@ -42,7 +42,7 @@ Load reference files only when you reach the step that needs them.
 
 ## 1. Profile and language (first thing)
 
-1. Look for `planwright.profile.md` in the working folder, the repo root, then `~/.planwright/`.
+1. Look for `planwright.profile.md` in the working folder, the repo root, then `~/.planwright/planwright.profile.md` (also accept `~/.planwright/profile.md` if present).
 2. Found: show a one-line summary and ask only what changed.
 3. Not found: run the short interview in `references/profile-interview.md`. The first question is the chat language. Save the file if you can write files; otherwise give it to the user to keep.
 4. Chat with the user in the profile's chat language. Agent-facing files (PLAN.md, AGENTS.md, ADRs, notes, code, commit messages) use the profile's agent-file language, default English. Product UI language is decided per project.
@@ -52,10 +52,11 @@ Load reference files only when you reach the step that needs them.
 - Use the structured question tool if one exists (max 4 questions per call, several rounds). Otherwise ask in plain text, numbered, at most 4 at a time.
 - Let answers shape the next round. Ask only what is still open.
 - Offer concrete options with a one-line effect each, and always allow a free-text answer.
+- If the user asks to speed up or says "propose defaults for the rest", never fill decisions silently: batch the remaining open items into one proposal table with a one-line reason per row and confirm in a single pass.
 
 ## 3. Mode
 
-If the repo already has code, use `references/existing-project.md` (audit and plan, or update a running plan) instead of the new-project flow.
+If the repo already has code, use `references/existing-project.md` (audit and plan, scoped feature plan, or update a running plan) instead of the new-project flow.
 
 For a new project, suggest **quick** or **full** from the signals (solo, one platform, short timeline, no client, no sensitive data, familiar stack suggest quick). The user confirms. Quick mode follows `references/quick-mode.md`. Anything else follows section 4. The user can switch at any time.
 
@@ -63,7 +64,7 @@ For a new project, suggest **quick** or **full** from the signals (solo, one pla
 
 1. **Start:** one sentence saying what you are about to do.
 2. **History:** if a past-conversation or memory tool exists, search it for this project. Read existing `README`, `PLAN.md`, `AGENTS.md` in the repo. Never re-ask what is decided.
-3. **Product type and platform (first real question round):** web, mobile, desktop, backend/API, CLI or library, game, browser extension, TV/kiosk/embedded; several allowed. Then load the matching `presets/<type>.md` and ask its question set. For mixed products also ask what is shared and the release order.
+3. **Product type and platform (first real question round):** web (`presets/web.md`), mobile (`presets/mobile.md`), desktop (`presets/desktop.md`), backend/API (`presets/backend-api.md`), CLI or library (`presets/cli-library.md`), game (`presets/game.md`), browser extension (`presets/extension.md`), TV/kiosk/embedded (`presets/tv-kiosk.md`); several allowed. Load each matching preset file and ask its question set. For mixed products also ask what is shared and the release order.
 4. **Business, scope and risks:** `references/business-and-legal.md` part A.
 5. **Data, legal and brand:** parts B and C of the same file. Then ask which jurisdictions and markets apply and walk `references/regional-compliance.md` for the relevant items.
 6. **Research:** per topic, ask how deep (light: versions and official docs; medium: alternatives and risks; deep: full report with sources), then do exactly that.

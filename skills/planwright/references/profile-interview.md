@@ -7,12 +7,12 @@ Round 1
 1. **Chat language:** the language you talk with the user in (ask first, free text allowed).
 2. **Agent-file language:** language for PLAN.md, AGENTS.md, ADRs, notes, code comments and commit messages (default English).
 3. **Stack families used most:** JS/TS (Node, Bun, Deno), Python, Go, Rust, .NET, Java/Kotlin, Swift, other.
-4. **Agents used:** Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, other (multi-select).
+4. **Agents used:** Claude Code, Codex, Cursor, Gemini CLI, Antigravity, GitHub Copilot, Cline / Roo Code, Windsurf, other (multi-select).
 
 Round 2
 5. **Dependency policy:** latest with caret ranges / exact pins / ask each time.
 6. **Quality tooling preferences:** formatter, linter, hooks, commit conventions (or "propose per stack").
-7. **Test preferences:** levels you want by default, test runners you like, token-saving tactics to keep (see `testing-standard.md`).
+7. **Test preferences:** levels you want by default, test runners you like, token-saving tactics to keep (see `references/testing-standard.md`).
 8. **Workflow defaults:** default branch name (main or master), branching (pull requests, feature branches, direct), CI provider, release approach (or "ask each time").
 9. **Git identity:** name and email agents commit with (suggest the GitHub noreply form `ID+username@users.noreply.github.com` so commits link to the profile), and whether agent attribution and co-author trailers are allowed.
 
@@ -27,7 +27,7 @@ Round 3
 Plain Markdown. No secrets, no client names, no personal data beyond preferences. Template: `templates/profile.template.md`.
 
 ## Where it lives
-- Save in the repo or working folder, or in `~/.planwright/profile.md` for use across projects. Tell the user where.
+- Save as `planwright.profile.md` in the repo or working folder, or in `~/.planwright/planwright.profile.md` for use across projects. Tell the user where.
 - If files cannot be written, output the file and ask the user to keep it and provide it next time.
 
 ## Using it

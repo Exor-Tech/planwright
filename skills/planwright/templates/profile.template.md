@@ -5,7 +5,7 @@ Defaults for planwright. These are proposals; every project decision is still co
 - chat_language:
 - agent_file_language: English
 - stack_families: []          # js-ts, python, go, rust, dotnet, java-kotlin, swift, other
-- agents: []                  # claude-code, codex, cursor, gemini-cli, copilot, other
+- agents: []                  # claude-code, codex, cursor, gemini-cli, antigravity, copilot, cline, windsurf, other
 - dependency_policy:          # latest-with-ranges | exact-pins | ask
 - quality_tooling:            # formatter, linter, hooks, commit convention, or "propose per stack"
 - test_preferences:           # levels, runners, token-saving tactics to keep

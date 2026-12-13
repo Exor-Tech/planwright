@@ -2,6 +2,23 @@
 
 All notable changes are documented here. Format based on Keep a Changelog; versions follow Semantic Versioning.
 
+## [0.3.0] - 2026-12-13
+### Added
+- Scoped feature and module planning mode in `references/existing-project.md` for mature repositories.
+- Fast-forward batch confirmation rule in `SKILL.md` so users can confirm remaining open decisions in a single proposal table without silent defaults.
+- Antigravity, Cline and Roo Code coverage in agent instruction and profile references.
+- Cross-file reference checking, multiline YAML frontmatter support, vendor tool-name checks, and macOS/Windows home-path leak detection in `scripts/validate.mjs`.
+
+### Changed
+- Listed explicit preset filenames in `SKILL.md` so agents resolve preset paths unambiguously.
+- Updated example `PLAN.md` files to include all eight agent rules, git/architecture/regional decision rows, per-phase agent effort estimates, and threat model sections.
+- Pinned GitHub Actions in `.github/workflows/validate.yml` to commit SHAs.
+
+### Fixed
+- Aligned global profile path to `~/.planwright/planwright.profile.md` across `SKILL.md` and `references/profile-interview.md` (keeping `~/.planwright/profile.md` fallback).
+- Replaced vendor-specific `AskUserQuestion` references and hardcoded `CLAUDE.md` output in existing-project audit mode with agent-neutral wording.
+- Aligned quick-mode rule numbering and description with the eight shared agent rules.
+
 ## [0.2.0] - 2026-12-11
 ### Added
 - Existing-project modes: audit a repo into a plan, update a running plan.

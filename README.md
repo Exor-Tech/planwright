@@ -17,7 +17,7 @@ Add `-g` for a user-level install, or omit it to install into the current projec
 Tell your agent something like: "plan a new project with planwright". It will:
 
 1. Look for `planwright.profile.md` (your saved defaults). On first use it runs a short profile interview and saves the file.
-2. If the repo already has code, offer to **audit it into a plan** or **update a running plan** instead.
+2. If the repo already has code, offer to **audit it into a plan**, **plan a scoped feature**, or **update a running plan** instead.
 3. Otherwise propose **quick mode** for small projects or **full mode** for larger ones; you decide.
 4. Ask step by step, with a preset for your project type (web, mobile, desktop, backend API, CLI or library, game, browser extension, TV or kiosk).
 5. Research current versions and options at plan time.

@@ -8,9 +8,9 @@ Formats below were checked against vendor docs and community references in Decem
 
 | Agent | File(s) | How it works | Notes |
 |---|---|---|---|
-| Codex, Cursor, Copilot (agent), Gemini CLI (configured), Aider, Zed, Windsurf, many others | `AGENTS.md` | Open, tool-neutral "README for agents"; nearest file in the tree wins | Canonical file |
+| Codex, Cursor, Antigravity, Copilot (agent), Gemini CLI (configured), Cline, Roo Code, Aider, Zed, Windsurf, many others | `AGENTS.md` | Open, tool-neutral "README for agents"; nearest file in the tree wins | Canonical file |
 | Claude Code | `CLAUDE.md` containing `@AGENTS.md` | Claude Code reads `AGENTS.md` directly only when there is no `CLAUDE.md`; when both exist it reads `CLAUDE.md` only unless `CLAUDE.md` imports `AGENTS.md`. Imports use `@path` and expand up to four hops | Keep `CLAUDE.md` short (docs recommend under 200 lines); put Claude-only notes below the import |
-| Gemini CLI | `GEMINI.md` containing `@./AGENTS.md` | `GEMINI.md` supports `@file.md` imports; alternatively set `context.fileName` in `settings.json` to include `AGENTS.md` | Do both if the user wants zero risk |
+| Gemini CLI | `GEMINI.md` containing `@./AGENTS.md` | `GEMINI.md` supports `@file.md` imports; alternatively set `context.fileName` in `settings.json` to include `AGENTS.md` | Antigravity also reads `GEMINI.md` and `AGENTS.md` natively; generate `GEMINI.md` only when Gemini CLI is used or an explicit import is wanted |
 | GitHub Copilot | `.github/copilot-instructions.md` | Reads repo-wide `.github/copilot-instructions.md`, path-specific `.github/instructions/*.instructions.md` (frontmatter `applyTo` glob), and `AGENTS.md` files | No import mechanism known: keep the file short (about 30 lines): top rules plus "follow AGENTS.md" |
 | Cursor | `.cursor/rules/*.mdc` (optional) | Cursor reads `AGENTS.md` natively; `.cursor/rules/*.mdc` is the current rules format, `.cursorrules` is legacy | Generate a rule only if the user wants scoped rules (globs) or an always-on pointer. Verify frontmatter fields (`description`, `globs`, `alwaysApply`) against current Cursor docs |
 

@@ -8,7 +8,7 @@ Use these instead of the new-project flow when the repo already exists.
 3. Ask only what the repo cannot answer: goal of the next stretch, what is in and out, decisions to keep or change. Never re-ask what the code already shows.
 4. Walk the architecture checklist only for items that are missing or risky; mark the rest "present" with a pointer to where.
 5. Outdated packages: list them with current versions (verified), breaking-change notes, and propose upgrade steps as their own phase. Do not upgrade silently.
-6. Write or update `PLAN.md`, `AGENTS.md`, `CLAUDE.md`. Existing instruction files are merged, not overwritten: keep rules that still hold, ask about conflicting ones.
+6. Write or update `PLAN.md`, `AGENTS.md`, and the wrappers for the selected agents (`references/agent-files.md`). Existing instruction files are merged, not overwritten: keep rules that still hold, ask about conflicting ones.
 
 ## B. Update a running plan (mid-project re-plan)
 1. Read `PLAN.md`, `docs/plans/done/`, the last retro and recent commits.
@@ -17,6 +17,13 @@ Use these instead of the new-project flow when the repo already exists.
 4. Update `PLAN.md`: move finished work to `docs/plans/done/`, re-estimate remaining phases, record changed decisions in the decisions table (and an ADR if big).
 5. Add retro rules to the "Rules learned" section of `AGENTS.md`.
 6. Output the next-job prompt.
+
+## C. Scoped feature or module plan (add a feature to a mature repo)
+1. Read `AGENTS.md`, any existing `PLAN.md`, package manifests, test setup, git conventions and the modules touched by the feature.
+2. Summarize in the chat language how the feature fits the current architecture and flag migrations, breaking changes or new dependencies.
+3. Ask only about the feature's scope, data or API changes, risks, acceptance criteria and test budget; inherit the repo's stack and conventions unless the user asks to change them.
+4. Verify any newly introduced package versions from the registry at plan time.
+5. If an older `PLAN.md` is finished, confirm moving it to `docs/plans/done/`; write the feature-focused `PLAN.md`, update `AGENTS.md` only if new commands or boundaries apply, and output the next-job prompt.
 
 ## Rules
 - Do not refactor or reformat code during planning.

@@ -17,6 +17,25 @@ function walk(dir) {
   });
 }
 
+function readYamlScalar(fm, key) {
+  const m = fm.match(new RegExp(`^${key}:\\s*(.*)$`, 'm'));
+  if (!m) return '';
+  const first = m[1].trim();
+  if (/^[>|][-+]?$/.test(first)) {
+    const after = fm.slice(m.index + m[0].length);
+    const lines = [];
+    for (const line of after.split('\n').slice(1)) {
+      if (/^\s+\S/.test(line)) lines.push(line.trim());
+      else if (/^\s*$/.test(line)) lines.push('');
+      else break;
+    }
+    return first.startsWith('>')
+      ? lines.join(' ').replace(/\s+/g, ' ').trim()
+      : lines.join('\n').trim();
+  }
+  return first.replace(/^["']|["']$/g, '');
+}
+
 // SKILL.md frontmatter
 const skillPath = join(skillDir, 'SKILL.md');
 if (!existsSync(skillPath)) {
@@ -29,8 +48,8 @@ if (!existsSync(skillPath)) {
   if (!m) fail('SKILL.md has no frontmatter');
   else {
     const fm = m[1];
-    const name = (fm.match(/^name:\s*(.+)$/m) || [])[1]?.trim();
-    const desc = (fm.match(/^description:\s*(.+)$/m) || [])[1]?.trim().replace(/^["']|["']$/g, '');
+    const name = readYamlScalar(fm, 'name');
+    const desc = readYamlScalar(fm, 'description');
     if (!name) fail('frontmatter: name missing');
     else {
       if (name.length > 64 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) fail(`frontmatter: invalid name "${name}"`);
@@ -42,12 +61,20 @@ if (!existsSync(skillPath)) {
       if (/[<>]/.test(desc)) fail('description must not contain angle brackets');
     }
   }
-  // referenced paths exist
-  const refs = new Set();
-  for (const r of text.matchAll(/`((?:references|presets|templates)\/[A-Za-z0-9._<>-]+)`/g)) refs.add(r[1]);
-  for (const r of refs) {
-    if (r.includes('<')) continue; // placeholder like presets/<type>.md
-    if (!existsSync(join(skillDir, r))) fail(`SKILL.md references missing file: ${r}`);
+  // referenced paths exist across all skill markdown files
+  for (const md of walk(skillDir).filter((x) => x.endsWith('.md'))) {
+    const mdText = readFileSync(md, 'utf8');
+    const refs = new Set();
+    for (const r of mdText.matchAll(/`((?:references|presets|templates)\/[A-Za-z0-9._<>-]*)`/g)) {
+      refs.add(r[1]);
+    }
+    for (const r of refs) {
+      if (r.includes('<')) continue; // placeholder like presets/<type>.md
+      if (!existsSync(join(skillDir, r))) fail(`${relative(root, md)} references missing path: ${r}`);
+    }
+    if (/\bAskUserQuestion\b/.test(mdText)) {
+      fail(`${relative(root, md)}: contains vendor-specific tool name "AskUserQuestion"`);
+    }
   }
 }
 
@@ -67,7 +94,7 @@ const textExt = /\.(md|mdc|mjs|yml|yaml|json|txt)$/;
 const checks = [
   [/[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com)[A-Za-z0-9-]+\.[A-Za-z]{2,}/, 'email address'],
   [/\b(ghp_|gho_|github_pat_|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-)/, 'token-like string'],
-  [/\/home\/[a-z]+\//, 'absolute home path'],
+  [/(?:\/home\/[a-z0-9._-]+\/|\/Users\/[A-Za-z0-9._-]+\/|[A-Za-z]:\\Users\\[A-Za-z0-9._-]+\\)/, 'absolute home path'],
   [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, 'private key'],
 ];
 for (const f of walk(root)) {

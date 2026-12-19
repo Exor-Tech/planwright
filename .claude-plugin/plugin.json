@@ -1,0 +1,10 @@
+{
+  "name": "planwright",
+  "description": "Interview-driven project planning: PLAN.md, AGENTS.md and agent wrappers.",
+  "version": "0.3.1",
+  "author": { "name": "ExorTek" },
+  "homepage": "https://github.com/ExorTek/planwright",
+  "repository": "https://github.com/ExorTek/planwright",
+  "license": "MIT",
+  "keywords": ["planning", "agents-md", "project-kickoff", "roadmap", "skills"]
+}

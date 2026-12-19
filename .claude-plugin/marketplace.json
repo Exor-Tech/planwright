@@ -1,0 +1,12 @@
+{
+  "name": "planwright",
+  "owner": { "name": "ExorTek" },
+  "description": "planwright project-planning skill",
+  "plugins": [
+    {
+      "name": "planwright",
+      "source": "./",
+      "description": "Interview-driven project planning for AI coding agents"
+    }
+  ]
+}

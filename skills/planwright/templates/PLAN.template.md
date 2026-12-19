@@ -10,7 +10,7 @@
 4. Stop at the end of every phase and report what was done, what changed from the plan, and anything unresolved.
 5. Do a short phase retro (section 15), then output a ready-to-paste prompt for the next job. Do the same when this plan is finished.
 6. Do not create files outside this plan unless asked (ADRs in `docs/adr/` are allowed). Do not change formulas or decisions silently.
-7. Token rules for tests: run only affected tests while iterating, use concise reporters and fail-fast, write tests in bulk at the end of a phase (TDD only for core calculations), reuse shared fixtures/helpers, no large snapshots.
+7. Token rules for tests: run only affected tests while iterating, use concise reporters and fail-fast, write tests in bulk at the end of a phase (test-first only for core calculations), reuse shared fixtures/helpers, no large snapshots.
 8. Commit with the identity in AGENTS.md (Git section). Add no co-author trailers or agent attribution unless AGENTS.md says to.
 
 ## 1. Goal and scope

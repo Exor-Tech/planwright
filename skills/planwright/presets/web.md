@@ -18,7 +18,7 @@
 - Next.js: `npx create-next-app@latest`
 - Astro: `npm create astro@latest`
 - SvelteKit: `npx sv create`
-- Nuxt: `npx nuxi@latest init`
+- Nuxt: `npm create nuxt@latest`
 - Django: `django-admin startproject`; Rails: `rails new`; Laravel: `composer create-project laravel/laravel`; ASP.NET: `dotnet new web`
 
 ## Example plan excerpt

@@ -90,7 +90,7 @@ if (existsSync(presetDir)) {
 } else fail('missing presets directory');
 
 // leak checks
-const textExt = /\.(md|mdc|mjs|yml|yaml|json|txt)$/;
+const textExt = /\.(md|mdc|mjs|yml|yaml|json|txt|sh)$/;
 const checks = [
   [/[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com)[A-Za-z0-9-]+\.[A-Za-z]{2,}/, 'email address'],
   [/\b(ghp_|gho_|github_pat_|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-)/, 'token-like string'],

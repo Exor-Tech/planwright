@@ -52,6 +52,9 @@ Load reference files only when you reach the step that needs them.
 - Use the structured question tool if one exists (max 4 questions per call, several rounds). Otherwise ask in plain text, numbered, at most 4 at a time.
 - Let answers shape the next round. Ask only what is still open.
 - Offer concrete options with a one-line effect each, and always allow a free-text answer.
+- Show progress in every round header, for example `Step 7/17 · Architecture`.
+- After every round, append the confirmed decisions to `.planwright/session.md` (step, decision, choice, one-line reason). Without file access, repeat the same table in your reply every 3 rounds.
+- At start, if `.planwright/session.md` exists, offer "resume from step N?" and continue there. When the final files are written, ask whether to delete `.planwright/` and suggest adding it to `.gitignore`.
 - If the user asks to speed up or says "propose defaults for the rest", never fill decisions silently: batch the remaining open items into one proposal table with a one-line reason per row and confirm in a single pass.
 
 ## 3. Mode

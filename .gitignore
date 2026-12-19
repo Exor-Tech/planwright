@@ -3,3 +3,5 @@ node_modules/
 planwright.profile.md
 !examples/planwright.profile.md
 .idea
+.vscode/
+.planwright/

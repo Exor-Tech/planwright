@@ -1,6 +1,6 @@
 # Regional compliance and locale
 
-Ask per project which jurisdictions and markets apply (the profile may list usual ones). Walk only the relevant items. Laws, rates and thresholds change: verify each with web search at plan time, record the source and date, and never state them from memory. This is planning input, not legal advice; flag items that need a lawyer or accountant.
+Ask per project which jurisdictions and markets apply (the profile may list usual ones). Walk only the relevant items: show them as one table with a proposed decision and reason per row, and let the user confirm it or name the rows to change. Laws, rates and thresholds change: verify each with web search at plan time, record the source and date, and never state them from memory. This is planning input, not legal advice; flag items that need a lawyer or accountant.
 
 ## Common items
 1. **Personal data law:** which law applies (for example GDPR in the EU/EEA, UK GDPR, KVKK in Türkiye, CCPA/CPRA in California, LGPD in Brazil, PIPEDA in Canada). Legal basis, privacy notice, consent where needed, retention and deletion, data subject requests, registration duties, cross-border transfer (hosting and third-party APIs abroad), breach notification, processor agreements.

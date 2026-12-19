@@ -17,6 +17,8 @@ Formats below were checked against vendor docs and community references in Decem
 ## What goes in `AGENTS.md` (use `templates/AGENTS.template.md`)
 Language rules, do-not list, stack, commands, testing rules, folder map, where PLAN.md and docs live, installed skills, agent-environment notes, Definition of Done summary. Keep it focused and short; move rarely needed detail to `docs/` and link it.
 
+Budget: `AGENTS.md` is loaded on every agent turn. Target under 150 lines and about 1,500 tokens (bytes divided by 4). Wrappers stay under 30 lines. In `PLAN.md` only the current phase is detailed; finished phases move to `docs/plans/done/`. After writing, report the estimated token size of each generated file in the final summary.
+
 ## Wrapper rules
 - A wrapper never repeats content that `AGENTS.md` already holds, except Copilot's short summary.
 - Claude-only items (plan mode habits, skills, hooks, subagents) go below the import in `CLAUDE.md`.
@@ -27,7 +29,7 @@ Language rules, do-not list, stack, commands, testing rules, folder map, where P
 ## Generation checklist
 1. Selected agents confirmed with the user.
 2. `AGENTS.md` written from the template, filled with the project's real commands. Run them only with the user's approval of each command; otherwise mark them `# unverified`.
-3. Wrappers written from `templates/` for the selected agents.
+3. Wrappers written from `templates/` for the selected agents: `templates/CLAUDE.template.md`, `templates/GEMINI.template.md`, `templates/copilot-instructions.template.md`, `templates/cursor-rule.template.mdc`.
 4. Each wrapper checked: points at `AGENTS.md`, no duplicated blocks, under its size limit.
 5. Verification note for the user: how to confirm each agent loaded the file (for example `/memory` in Claude Code or the footer context-file count in Gemini CLI).
 

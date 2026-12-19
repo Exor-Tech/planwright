@@ -29,4 +29,4 @@ Verify versions of the chosen stack from the registry (light depth). Skip deeper
 - End by offering to switch to the full interview if risks or scope grew.
 
 ## Rules that still apply
-The eight agent rules (plan mode, no phase with open questions, "done when", stop and report, retro and next-job prompt, no silent changes, token-saving tests, commit identity and attribution from AGENTS.md) go into every quick PLAN.md.
+The nine agent rules in `templates/PLAN.quick.template.md` go into every quick PLAN.md, verbatim.

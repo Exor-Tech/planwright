@@ -1,10 +1,10 @@
 ---
 name: planwright
-description: Plan a software project end to end with an AI coding agent. Interviews the user step by step (platform, scope, stack, tests, architecture, risks), researches current versions, and produces PLAN.md plus agent instruction files (AGENTS.md, CLAUDE.md, GEMINI.md, Cursor and Copilot rules). Use when starting a new app, API, library, game or roadmap, auditing an existing repo into a plan, planning a new feature in an existing repo, or updating a running plan. Has a quick mode for small projects.
+description: Plan a software project end to end with an AI coding agent. Interviews the user step by step (platform, scope, stack, tests, architecture, risks), researches current versions, and produces PLAN.md plus agent instruction files (AGENTS.md, CLAUDE.md, GEMINI.md, Cursor and Copilot rules). Use when starting a new app, API, library, game or roadmap, auditing an existing repo into a plan, planning a new feature in an existing repo, or updating a running plan. Has a quick mode for small projects. Not for single bug fixes or small edits.
 license: MIT
 compatibility: Works best with a structured question tool and web search; falls back to plain-text questions. Writes files into the repo, or delivers a zip in chat environments.
 metadata:
-  version: "0.3.1"
+  version: "0.4.0"
 ---
 
 # Planwright
@@ -28,6 +28,7 @@ Load reference files only when you reach the step that needs them.
 | `references/testing-standard.md` | Test levels, depth, token-saving tactics |
 | `references/agent-environment.md` | Agent settings, parallel work, budget, retro |
 | `references/agent-files.md` | Which instruction files to generate for which agent |
+| `references/token-tooling.md` | Optional token-saving tools, loaded at step 12 or on request |
 | `references/delivery-and-maintenance.md` | Docs, maintenance, review, Definition of Done |
 | `templates/` | PLAN, quick PLAN, AGENTS, CLAUDE, GEMINI, Cursor, Copilot, next-job prompt, profile |
 
@@ -52,6 +53,9 @@ Load reference files only when you reach the step that needs them.
 - Use the structured question tool if one exists (max 4 questions per call, several rounds). Otherwise ask in plain text, numbered, at most 4 at a time.
 - Let answers shape the next round. Ask only what is still open.
 - Offer concrete options with a one-line effect each, and always allow a free-text answer.
+- Show progress in every round header, for example `Step 7/17 · Architecture`.
+- After every round, append the confirmed decisions to `.planwright/session.md` (step, decision, choice, one-line reason). Without file access, repeat the same table in your reply every 3 rounds.
+- At start, if `.planwright/session.md` exists, offer "resume from step N?" and continue there. When the final files are written, ask whether to delete `.planwright/` and suggest adding it to `.gitignore`.
 - If the user asks to speed up or says "propose defaults for the rest", never fill decisions silently: batch the remaining open items into one proposal table with a one-line reason per row and confirm in a single pass.
 
 ## 3. Mode
@@ -73,7 +77,7 @@ For a new project, suggest **quick** or **full** from the signals (solo, one pla
 9. **Design step** for UI projects: `references/design-step.md`.
 10. **Architecture checklist:** `references/architecture-checklist.md`, grouped rounds, every item recorded including "not needed" with a reason.
 11. **Testing:** `references/testing-standard.md`. Ask depth, where and when tests run, and whether each phase gets a test budget.
-12. **Agent environment and files:** ask which agents work on the repo, then follow `references/agent-environment.md` and `references/agent-files.md`.
+12. **Agent environment and files:** ask which agents work on the repo, then follow `references/agent-environment.md` and `references/agent-files.md`. Offer token tooling from `references/token-tooling.md` (native settings first, tools opt-in).
 13. **Delivery and maintenance:** `references/delivery-and-maintenance.md`. Phase estimates include agent effort (sessions, rough usage budget, model per phase) next to calendar time.
 14. **Git and repo:** confirm commit identity, agent attribution, default branch name (never assume `main`) and workflow (section 5a). Propose 3 to 5 repo names with a one-line reason each. Check availability where you can. The user picks and creates the repo.
 15. **Write the files** from `templates/` (section 6).
@@ -95,21 +99,15 @@ Language of the project (and TypeScript versus JavaScript for the JS family), ba
 - Optional: `docs/adr/NNNN-title.md` for every big decision; `docs/` sub-plans only if the user approved splitting; finished plans move to `docs/plans/done/`.
 - Do not add other markdown files unless asked.
 
-### Agent rules to write into PLAN.md
-1. Start in plan mode: produce a short plan, wait for approval, then implement.
-2. Do not start a phase while its open questions are unanswered.
-3. Every phase has a measurable "done when" and must meet the Definition of Done.
-4. Stop at the end of every phase and report.
-5. Do a short retro, then output a ready-to-paste prompt for the next job (`templates/next-prompt.template.md`). Do the same when the plan is finished.
-6. Do not create files outside the plan unless asked, and do not change formulas or decisions silently.
-7. Follow the token-saving test rules (targeted runs, concise reporters, tests written in bulk at phase end except core logic).
-8. Commit with the identity in AGENTS.md; add no attribution if it is off.
+### Agent rules
+The nine agent rules are in the PLAN templates (`templates/PLAN.template.md`, `templates/PLAN.quick.template.md`). Copy that block verbatim into every PLAN.md. At the end of each phase and plan, produce the next-job prompt from `templates/next-prompt.template.md`.
 
 ## 7. Delivery
 
 - In a repo with file tools: write the files into the repo; commit and push only if the user asks, with the recorded identity, to the branch and workflow they chose.
 - In a chat environment: build the files in a working folder and deliver a zip (complete files, no fragments).
 - The final message is a short summary in the chat language: what was produced, the open questions that remain, and one next step. Include `Sources:` when research was used.
+- Before delivering, check: no `<placeholder>` left in any file, every decision row filled or marked "open", `AGENTS.md` within budget, wrappers point at `AGENTS.md`, no secrets or real personal data, every version has a verification date.
 - Never produce anything unrequested.
 
 ## 8. Safety

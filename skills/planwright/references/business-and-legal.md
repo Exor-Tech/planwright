@@ -14,5 +14,7 @@ Ask each item below in rounds (structured question tool if available, max 4 per 
 7. **Test and seed data:** no real personal data in dev or in the repo (names, ID numbers, salaries); use synthetic or anonymized generators; production data never copied to dev; data folders in `.gitignore`; fixtures use placeholders.
 
 ## C. Legal and brand
+Propose, then confirm by exception: show items 8 and 9 as one table with a proposed decision and reason each, and ask the user to confirm it or name the rows to change.
+
 8. **License compliance:** license of the project itself; dependency license scan with an allowed list (for example MIT, Apache-2.0, BSD) and a caution list (GPL, AGPL, unknown); licenses and attribution for assets (fonts, audio, sprites, 3D models, icons), especially for games and sold software; keep an attribution file if required.
 9. **Brand and naming:** project/product name availability (GitHub, npm scope/package, domain, quick trademark search), domain and DNS, logo and favicons, social handles if relevant. Keep client and private project names out of public output.

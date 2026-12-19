@@ -95,7 +95,7 @@ Presets: web, mobile, desktop, backend API, CLI or library, game, browser extens
 ## FAQ
 
 - **How do I update?** Re-run the install command, or reinstall the plugin.
-- **How do I uninstall?** Remove the skill folder, or `/plugin uninstall planwright` in Claude Code.
+- **How do I uninstall?** Remove the skill folder, or `claude plugin uninstall planwright@planwright` in Claude Code.
 - **Where is my profile?** `~/.planwright/planwright.profile.md`.
 - **Does it work offline?** The interview does. Version and law checks need web or registry access; without it the skill marks them unverified.
 - **How do I check it behaves?** See `evals/` for manual scenarios and fake fixtures.

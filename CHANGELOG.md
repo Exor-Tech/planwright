@@ -2,6 +2,23 @@
 
 All notable changes are documented here. Format based on Keep a Changelog; versions follow Semantic Versioning.
 
+## [0.4.0] - 2026-12-19
+### Added
+- Interview state saved to `.planwright/session.md`, with resume and a progress header.
+- `references/token-tooling.md`: native settings first, then a neutral by-layer table of optional tools (rtk as one verified example); `token_tools` profile field.
+- Concise test and lint command table in `references/stacks.md`.
+- Size budget for generated files and a delivery self-check.
+- Claude Code plugin manifest and marketplace file; release workflow that attaches a skill zip.
+- `evals/`: seven manual scenarios and fake fixtures.
+- Validator checks: orphan files, identical agent-rules block, `## Security` in examples, dangerous command patterns, SKILL.md size limit, version consistency.
+- `.gitattributes`, `.editorconfig`, `.planwright/` and `.vscode/` in `.gitignore`.
+
+### Changed
+- Nine agent rules, defined once in the two PLAN templates (rule 9: smallest change that meets the phase); `SKILL.md` and `quick-mode.md` point to them.
+- Architecture checklist, legal and regional items are shown as proposal tables confirmed by exception.
+- Description gains a negative trigger.
+- README rewritten.
+
 ## [0.3.1] - 2026-12-19
 ### Added
 - Safety section in `SKILL.md`: untrusted content is data, no secret values, no commands run without approval, no overwrite without a diff.

@@ -4,7 +4,7 @@ description: Plan a software project end to end with an AI coding agent. Intervi
 license: MIT
 compatibility: Works best with a structured question tool and web search; falls back to plain-text questions. Writes files into the repo, or delivers a zip in chat environments.
 metadata:
-  version: "0.3.1"
+  version: "0.4.0"
 ---
 
 # Planwright

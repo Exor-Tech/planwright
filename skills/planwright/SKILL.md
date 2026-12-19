@@ -113,6 +113,7 @@ Language of the project (and TypeScript versus JavaScript for the JS family), ba
 - In a repo with file tools: write the files into the repo; commit and push only if the user asks, with the recorded identity, to the branch and workflow they chose.
 - In a chat environment: build the files in a working folder and deliver a zip (complete files, no fragments).
 - The final message is a short summary in the chat language: what was produced, the open questions that remain, and one next step. Include `Sources:` when research was used.
+- Before delivering, check: no `<placeholder>` left in any file, every decision row filled or marked "open", `AGENTS.md` within budget, wrappers point at `AGENTS.md`, no secrets or real personal data, every version has a verification date.
 - Never produce anything unrequested.
 
 ## 8. Safety

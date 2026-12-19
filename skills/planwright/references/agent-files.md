@@ -17,6 +17,8 @@ Formats below were checked against vendor docs and community references in Decem
 ## What goes in `AGENTS.md` (use `templates/AGENTS.template.md`)
 Language rules, do-not list, stack, commands, testing rules, folder map, where PLAN.md and docs live, installed skills, agent-environment notes, Definition of Done summary. Keep it focused and short; move rarely needed detail to `docs/` and link it.
 
+Budget: `AGENTS.md` is loaded on every agent turn. Target under 150 lines and about 1,500 tokens (bytes divided by 4). Wrappers stay under 30 lines. In `PLAN.md` only the current phase is detailed; finished phases move to `docs/plans/done/`. After writing, report the estimated token size of each generated file in the final summary.
+
 ## Wrapper rules
 - A wrapper never repeats content that `AGENTS.md` already holds, except Copilot's short summary.
 - Claude-only items (plan mode habits, skills, hooks, subagents) go below the import in `CLAUDE.md`.

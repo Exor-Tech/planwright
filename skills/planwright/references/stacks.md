@@ -22,6 +22,21 @@ Use the registry page or CLI: `npm view <pkg> version`, `pip index versions <pkg
 | C / C++ | CMake + vcpkg or Conan | clang-format, clang-tidy | GoogleTest or Catch2 | built in | sanitizers (ASan, UBSan) |
 | Elixir | Mix | `mix format`, Credo | ExUnit | Dialyzer | |
 
+## Concise commands for AGENTS.md
+Use these when filling the "Commands" section: one line per command, an iterate variant (affected files, quiet, fail fast) and a full variant. Verify at plan time: flags change between major versions, and the project's own scripts win over this table.
+
+| Stack | Iterate (affected, quiet, fail fast) | Lint quiet |
+|---|---|---|
+| Vitest | `vitest related <files> --run --reporter=dot --bail=1` | `eslint --quiet` or `biome check --diagnostic-level=error` |
+| Jest | `jest -o --silent --bail` | `eslint --quiet` |
+| Node test runner | `node --test --test-reporter=dot <file>` | |
+| pytest | `pytest -q -x --no-header -rfE <path>` (`--lf` reruns failures) | `ruff check --output-format concise` |
+| Go | `go test -failfast ./<pkg>/...` | `golangci-lint run` |
+| Rust | `cargo test -q <name>` (nextest: `cargo nextest run`) | `cargo clippy -q` |
+| .NET | `dotnet test --nologo -v q --filter <expr>` | |
+| TypeScript | `tsc --noEmit --pretty false` | |
+| git | `git status -sb`, `git log --oneline -n 20`, `git diff --stat` | |
+
 ## Always ask for the chosen family
 - Language and runtime line (current LTS or stable, verified).
 - Package manager and repo layout (single package or workspace/monorepo).

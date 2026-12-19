@@ -36,7 +36,7 @@ Read this first, then `PLAN.md` (the active plan). This file is the shared sourc
 <dev>
 <build>
 <test: full suite (phase end and CI)>
-<test: affected tests while iterating>
+<test: affected tests while iterating; quiet, fail-fast form>
 <lint>
 <format check>
 ```

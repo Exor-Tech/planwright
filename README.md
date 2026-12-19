@@ -39,8 +39,8 @@ Only the files for the agents you choose are written.
 
 ## Modes
 
-- **Full**: about sixteen steps covering platform, business, data and legal, research, design, architecture checklist, testing, agent environment, delivery and maintenance.
-- **Quick**: about ten questions and a three-phase plan, for small projects.
+- **Full**: seventeen steps covering platform, business, data and legal, research, design, architecture checklist, testing, agent environment, delivery and maintenance.
+- **Quick**: about ten questions, plus a one-line confirmation of profile defaults (git identity, branch, workflow), and a three-phase plan, for small projects.
 
 ## Also covered
 

@@ -26,7 +26,7 @@ Language rules, do-not list, stack, commands, testing rules, folder map, where P
 
 ## Generation checklist
 1. Selected agents confirmed with the user.
-2. `AGENTS.md` written from the template, filled with the project's real commands (verify they run when you can).
+2. `AGENTS.md` written from the template, filled with the project's real commands. Run them only with the user's approval of each command; otherwise mark them `# unverified`.
 3. Wrappers written from `templates/` for the selected agents.
 4. Each wrapper checked: points at `AGENTS.md`, no duplicated blocks, under its size limit.
 5. Verification note for the user: how to confirm each agent loaded the file (for example `/memory` in Claude Code or the footer context-file count in Gemini CLI).
@@ -35,4 +35,4 @@ Language rules, do-not list, stack, commands, testing rules, folder map, where P
 When the user turns agent attribution off:
 - Claude Code: `"attribution": { "commit": "", "pr": "" }` in `.claude/settings.json` (the older `includeCoAuthoredBy` key is deprecated).
 - Other agents: check each agent's current docs for an attribution or co-author setting at plan time; do not guess key names.
-- In every case add a `commit-msg` hook that removes `Co-authored-by` lines from agents as a safety net, and state the rule in the AGENTS.md Git section.
+- In every case offer the `commit-msg` hook from `templates/commit-msg.template.sh` as a safety net, and state the rule in the AGENTS.md Git section. Install it only after the user agrees. Prefer a committed hooks folder (`.githooks/commit-msg` plus `git config core.hooksPath .githooks`) or the repo's existing hook manager (Husky, lefthook, pre-commit). Never overwrite an existing `commit-msg` hook; chain it. Human `Co-authored-by` trailers are kept.

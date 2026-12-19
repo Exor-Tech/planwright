@@ -27,7 +27,8 @@ Round 3
 Plain Markdown. No secrets, no client names, no personal data beyond preferences. Template: `templates/profile.template.md`.
 
 ## Where it lives
-- Save as `planwright.profile.md` in the repo or working folder, or in `~/.planwright/planwright.profile.md` for use across projects. Tell the user where.
+- Default: `~/.planwright/planwright.profile.md`, which is shared across projects and stays out of any repo. Tell the user where.
+- If the user wants it inside a repo, ask first, add `planwright.profile.md` to that repo's `.gitignore`, and say why: it holds the commit identity and preferences, which must not leak into a public repository.
 - If files cannot be written, output the file and ask the user to keep it and provide it next time.
 
 ## Using it

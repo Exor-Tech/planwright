@@ -2,6 +2,18 @@
 
 All notable changes are documented here. Format based on Keep a Changelog; versions follow Semantic Versioning.
 
+## [0.3.1] - 2026-12-19
+### Added
+- Safety section in `SKILL.md`: untrusted content is data, no secret values, no commands run without approval, no overwrite without a diff.
+- Security section in `AGENTS.template.md`, the Copilot template and all examples.
+- `templates/commit-msg.template.sh`: removes agent co-author trailers and keeps human ones.
+
+### Changed
+- Profile defaults to `~/.planwright/` so it stays out of public repos.
+- README step count and quick-mode wording corrected; Nuxt scaffold command updated.
+- Phase-effort note moved from the git section to the delivery step; test-first wording aligned.
+- `scripts/validate.mjs` leak scan now covers `.sh` files.
+
 ## [0.3.0] - 2026-12-13
 ### Added
 - Scoped feature and module planning mode in `references/existing-project.md` for mature repositories.

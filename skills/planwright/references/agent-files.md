@@ -29,7 +29,7 @@ Budget: `AGENTS.md` is loaded on every agent turn. Target under 150 lines and ab
 ## Generation checklist
 1. Selected agents confirmed with the user.
 2. `AGENTS.md` written from the template, filled with the project's real commands. Run them only with the user's approval of each command; otherwise mark them `# unverified`.
-3. Wrappers written from `templates/` for the selected agents.
+3. Wrappers written from `templates/` for the selected agents: `templates/CLAUDE.template.md`, `templates/GEMINI.template.md`, `templates/copilot-instructions.template.md`, `templates/cursor-rule.template.mdc`.
 4. Each wrapper checked: points at `AGENTS.md`, no duplicated blocks, under its size limit.
 5. Verification note for the user: how to confirm each agent loaded the file (for example `/memory` in Claude Code or the footer context-file count in Gemini CLI).
 

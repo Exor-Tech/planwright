@@ -1,6 +1,6 @@
 ---
 name: planwright
-description: Plan a software project end to end with an AI coding agent. Interviews the user step by step (platform, scope, stack, tests, architecture, risks), researches current versions, and produces PLAN.md plus agent instruction files (AGENTS.md, CLAUDE.md, GEMINI.md, Cursor and Copilot rules). Use when starting a new app, API, library, game or roadmap, auditing an existing repo into a plan, planning a new feature in an existing repo, or updating a running plan. Has a quick mode for small projects.
+description: Plan a software project end to end with an AI coding agent. Interviews the user step by step (platform, scope, stack, tests, architecture, risks), researches current versions, and produces PLAN.md plus agent instruction files (AGENTS.md, CLAUDE.md, GEMINI.md, Cursor and Copilot rules). Use when starting a new app, API, library, game or roadmap, auditing an existing repo into a plan, planning a new feature in an existing repo, or updating a running plan. Has a quick mode for small projects. Not for single bug fixes or small edits.
 license: MIT
 compatibility: Works best with a structured question tool and web search; falls back to plain-text questions. Writes files into the repo, or delivers a zip in chat environments.
 metadata:
@@ -100,7 +100,7 @@ Language of the project (and TypeScript versus JavaScript for the JS family), ba
 - Do not add other markdown files unless asked.
 
 ### Agent rules
-The nine agent rules are in the PLAN templates (`templates/PLAN.template.md`, `templates/PLAN.quick.template.md`). Copy that block verbatim into every PLAN.md.
+The nine agent rules are in the PLAN templates (`templates/PLAN.template.md`, `templates/PLAN.quick.template.md`). Copy that block verbatim into every PLAN.md. At the end of each phase and plan, produce the next-job prompt from `templates/next-prompt.template.md`.
 
 ## 7. Delivery
 

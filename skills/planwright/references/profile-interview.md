@@ -21,7 +21,8 @@ Round 3
 11. **Regional rules (optional):** jurisdictions you usually build for (GDPR, KVKK, CCPA, e-invoicing).
 12. **Design default:** ask each time / a design tool you use / none.
 13. **Privacy defaults:** keep sensitive data local, telemetry off, names of clients or private projects kept out of docs (each yes/no/ask).
-14. **Quick mode:** offer it when the project looks small / always ask / never offer.
+14. **Token tools (optional):** none / a shell-output tool / a code-navigation tool / a docs tool / ask each time. Never install for the user.
+15. **Quick mode:** offer it when the project looks small / always ask / never offer.
 
 ## File: `planwright.profile.md`
 Plain Markdown. No secrets, no client names, no personal data beyond preferences. Template: `templates/profile.template.md`.

@@ -54,6 +54,7 @@ Read this first, then `PLAN.md` (the active plan). This file is the shared sourc
 - Tool servers: <list or none>
 - Parallel work: <worktree and ownership rules or "none">
 - Model, effort and usage budget per phase: <summary>
+- Token tooling: <none, or tool and how to bypass it when debugging>
 - Data rules: synthetic test data only; no real personal data or client names in the repo.
 
 ## Folder map

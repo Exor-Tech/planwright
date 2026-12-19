@@ -20,4 +20,5 @@ Defaults for planwright. These are proposals; every project decision is still co
 - release: conventional commits + automated changelog
 - design_default: Figma for user-facing web and mobile; none for CLI and APIs
 - privacy_defaults: keep-data-local: ask; telemetry-off: yes; hide-client-names: yes
+- token_tools: []
 - quick_mode: offer-when-small

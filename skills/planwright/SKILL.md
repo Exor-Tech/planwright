@@ -28,6 +28,7 @@ Load reference files only when you reach the step that needs them.
 | `references/testing-standard.md` | Test levels, depth, token-saving tactics |
 | `references/agent-environment.md` | Agent settings, parallel work, budget, retro |
 | `references/agent-files.md` | Which instruction files to generate for which agent |
+| `references/token-tooling.md` | Optional token-saving tools, loaded at step 12 or on request |
 | `references/delivery-and-maintenance.md` | Docs, maintenance, review, Definition of Done |
 | `templates/` | PLAN, quick PLAN, AGENTS, CLAUDE, GEMINI, Cursor, Copilot, next-job prompt, profile |
 
@@ -76,7 +77,7 @@ For a new project, suggest **quick** or **full** from the signals (solo, one pla
 9. **Design step** for UI projects: `references/design-step.md`.
 10. **Architecture checklist:** `references/architecture-checklist.md`, grouped rounds, every item recorded including "not needed" with a reason.
 11. **Testing:** `references/testing-standard.md`. Ask depth, where and when tests run, and whether each phase gets a test budget.
-12. **Agent environment and files:** ask which agents work on the repo, then follow `references/agent-environment.md` and `references/agent-files.md`.
+12. **Agent environment and files:** ask which agents work on the repo, then follow `references/agent-environment.md` and `references/agent-files.md`. Offer token tooling from `references/token-tooling.md` (native settings first, tools opt-in).
 13. **Delivery and maintenance:** `references/delivery-and-maintenance.md`. Phase estimates include agent effort (sessions, rough usage budget, model per phase) next to calendar time.
 14. **Git and repo:** confirm commit identity, agent attribution, default branch name (never assume `main`) and workflow (section 5a). Propose 3 to 5 repo names with a one-line reason each. Check availability where you can. The user picks and creates the repo.
 15. **Write the files** from `templates/` (section 6).

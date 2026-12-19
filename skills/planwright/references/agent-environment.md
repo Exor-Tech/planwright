@@ -23,6 +23,7 @@ Ask which agents work on the repo (profile default). Generate the matching instr
 - Choose model and effort per phase: stronger or higher effort for architecture, security and tricky logic; lighter for mechanical work (scaffolding, renames, docs).
 - Use plan mode at the start of each phase; clear or compact context between phases; keep instruction files short because they load on every turn.
 - Set a rough usage budget per phase, check it with the agent's usage tooling, and record actual usage at the retro.
+- Token tooling (optional, user installs): `references/token-tooling.md`.
 
 ## 5. Phase retro
 At the end of every phase, before the next-job prompt:

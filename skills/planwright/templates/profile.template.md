@@ -20,4 +20,5 @@ Defaults for planwright. These are proposals; every project decision is still co
 - release:                    # approach or ask
 - design_default:             # ask | <tool> | none
 - privacy_defaults:           # keep-data-local: yes/no/ask; telemetry-off: yes/no/ask; hide-client-names: yes/no/ask
+- token_tools: []             # none | shell-output | tool-output | code-navigation | docs | ask
 - quick_mode:                 # offer-when-small | always-ask | never

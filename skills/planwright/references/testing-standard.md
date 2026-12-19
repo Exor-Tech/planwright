@@ -26,7 +26,7 @@ Goal: real confidence at low token cost. Test code is expensive for an agent to 
 1. **Risk-based testing:** core logic, money, auth and data integrity get full tests; UI polish and glue code get smoke only.
 2. **Data-driven tests:** tables and fixtures with many cases and little code; golden/reference tables.
 3. **Tests written in bulk at the end of each phase.** Test-first only for core calculations.
-4. **Agent reads test output as a summary:** concise or fail-only reporter, and never re-runs the whole suite repeatedly. A command-output compressor can help.
+4. **Agent reads test output as a summary:** concise or fail-only reporter, and never re-runs the whole suite repeatedly. An optional output compressor is covered in `references/token-tooling.md`.
 5. **Run only what changed** while iterating (the runner's "changed" or "related" mode, or a single file path). The full suite runs in CI and at phase end.
 6. **Fail fast** during agent iterations.
 7. **Shared helpers:** one factory, fixture or builder module per package; do not duplicate setup.

@@ -98,15 +98,8 @@ Language of the project (and TypeScript versus JavaScript for the JS family), ba
 - Optional: `docs/adr/NNNN-title.md` for every big decision; `docs/` sub-plans only if the user approved splitting; finished plans move to `docs/plans/done/`.
 - Do not add other markdown files unless asked.
 
-### Agent rules to write into PLAN.md
-1. Start in plan mode: produce a short plan, wait for approval, then implement.
-2. Do not start a phase while its open questions are unanswered.
-3. Every phase has a measurable "done when" and must meet the Definition of Done.
-4. Stop at the end of every phase and report.
-5. Do a short retro, then output a ready-to-paste prompt for the next job (`templates/next-prompt.template.md`). Do the same when the plan is finished.
-6. Do not create files outside the plan unless asked, and do not change formulas or decisions silently.
-7. Follow the token-saving test rules (targeted runs, concise reporters, tests written in bulk at phase end except core logic).
-8. Commit with the identity in AGENTS.md; add no attribution if it is off.
+### Agent rules
+The nine agent rules are in the PLAN templates (`templates/PLAN.template.md`, `templates/PLAN.quick.template.md`). Copy that block verbatim into every PLAN.md.
 
 ## 7. Delivery
 
